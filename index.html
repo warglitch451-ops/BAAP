@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08090d">
+
+  <title>FORGE AI — Intelligent Website Studio</title>
+  <meta name="description" content="Create exceptional, production-minded websites with FORGE AI.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+      <a href="#" class="brand">
+        <span class="brand-symbol">F</span>
+        <span class="brand-name">FORGE<span>AI</span></span>
+      </a>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <button class="nav-item active" id="newProjectBtn">
+          <span class="nav-icon">＋</span>
+          <span>New project</span>
+        </button>
+
+        <button class="nav-item" id="projectsBtn">
+          <span class="nav-icon">▦</span>
+          <span>My projects</span>
+        </button>
+
+        <button class="nav-item" id="templatesBtn">
+          <span class="nav-icon">◈</span>
+          <span>Templates</span>
+        </button>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">TOOLS</div>
+
+        <button class="nav-item" id="historyBtn">
+          <span class="nav-icon">◷</span>
+          <span>Generation history</span>
+        </button>
+
+        <button class="nav-item" id="settingsBtn">
+          <span class="nav-icon">⚙</span>
+          <span>Settings</span>
+        </button>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="engine-card">
+          <div class="engine-indicator">
+            <span class="status-dot" id="engineDot"></span>
+            <span id="engineStatus">Backend disconnected</span>
+          </div>
+          <div class="engine-description">FORGE generation engine</div>
+          <button id="checkBackendBtn" class="engine-check">
+            Check connection →
+          </button>
+        </div>
+
+        <div class="user-profile">
+          <div class="avatar">F</div>
+          <div class="user-info">
+            <strong>FORGE Studio</strong>
+            <span>Creator workspace</span>
+          </div>
+          <button class="profile-menu" id="profileMenuBtn">•••</button>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- TOP BAR -->
+      <header class="topbar">
+
+        <div class="topbar-left">
+          <button class="mobile-menu" id="mobileMenuBtn">☰</button>
+          <div class="breadcrumb">
+            <span>Workspace</span>
+            <span class="breadcrumb-divider">/</span>
+            <strong>New project</strong>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="plan-indicator">
+            <span class="plan-dot"></span>
+            AI Studio
+          </div>
+
+          <button class="icon-button" id="helpBtn" aria-label="Help">?</button>
+        </div>
+
+      </header>
+
+      <!-- WORKSPACE -->
+      <section class="workspace">
+
+        <!-- INTRO -->
+        <div class="welcome-section">
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            INTELLIGENT WEBSITE ENGINE
+          </div>
+
+          <h1>Imagine it.<br><span>We'll forge it.</span></h1>
+
+          <p class="welcome-description">
+            Turn ambitious ideas into beautifully designed, responsive
+            multi-page website projects. Describe your vision.
+            FORGE handles the build.
+          </p>
+        </div>
+
+        <!-- GENERATOR -->
+        <section class="generator-card">
+
+          <div class="generator-heading">
+            <div>
+              <h2>What are we creating today?</h2>
+              <p>Describe the website you want to bring to life.</p>
+            </div>
+
+            <div class="generation-badge">
+              <span class="status-dot"></span>
+              AI POWERED
+            </div>
+          </div>
+
+          <div class="prompt-wrapper">
+            <textarea
+              id="websitePrompt"
+              maxlength="12000"
+              placeholder="Create a premium luxury architecture studio website with cinematic visuals, elegant typography, immersive layouts, smooth animations, project galleries, an about page, and a contact experience..."
+              spellcheck="true"
+            ></textarea>
+
+            <div class="prompt-footer">
+              <span id="characterCount">0 / 12000</span>
+              <span>Be as detailed as you like.</span>
+            </div>
+          </div>
+
+          <!-- GENERATION SETTINGS -->
+          <div class="generation-settings">
+
+            <div class="setting-group">
+              <label for="websiteType">PROJECT TYPE</label>
+              <select id="websiteType">
+                <option value="business">Business website</option>
+                <option value="portfolio">Portfolio</option>
+                <option value="ecommerce">E-commerce store</option>
+                <option value="agency">Creative agency</option>
+                <option value="saas">SaaS platform</option>
+                <option value="restaurant">Restaurant website</option>
+                <option value="landing">Landing page</option>
+                <option value="custom">Custom project</option>
+              </select>
+            </div>
+
+            <div class="setting-group">
+              <label for="qualityLevel">BUILD QUALITY</label>
+              <select id="qualityLevel">
+                <option value="premium">Premium — recommended</option>
+                <option value="professional">Professional</option>
+                <option value="experimental">Experimental</option>
+              </select>
+            </div>
+
+            <div class="setting-group">
+              <label for="pageCount">PAGE STRUCTURE</label>
+              <select id="pageCount">
+                <option value="auto">AI decides</option>
+                <option value="1">1 page</option>
+                <option value="3">Up to 3 pages</option>
+                <option value="5">Up to 5 pages</option>
+                <option value="8">Up to 8 pages</option>
+              </select>
+            </div>
+
+          </div>
+
+          <div class="generator-actions">
+
+            <div class="generation-note">
+              <span>✦</span>
+              Multi-file project generation
+            </div>
+
+            <button class="generate-button" id="generateBtn">
+              <span class="generate-icon">✦</span>
+              <span id="generateBtnText">Forge my website</span>
+              <span class="generate-arrow">→</span>
+            </button>
+
+          </div>
+
+        </section>
+
+        <!-- EXAMPLE PROMPTS -->
+        <section class="examples-section">
+          <div class="section-heading">
+            <div>
+              <h3>Need inspiration?</h3>
+              <p>Start with one of these creative directions.</p>
+            </div>
+          </div>
+
+          <div class="example-grid">
+
+            <button class="example-card" data-prompt="Create a cinematic luxury real estate website with immersive property photography, sophisticated typography, premium property listings, elegant animations, and a high-end editorial layout.">
+              <span class="example-number">01</span>
+              <strong>Luxury real estate</strong>
+              <span>Elegant property experiences</span>
+              <span class="example-arrow">↗</span>
+            </button>
+
+            <button class="example-card" data-prompt="Create a futuristic creative digital agency website with bold typography, experimental layouts, immersive 3D-inspired visuals, detailed case studies, and sophisticated interactions.">
+              <span class="example-number">02</span>
+              <strong>Creative agency</strong>
+              <span>Bold digital experiences</span>
+              <span class="example-arrow">↗</span>
+            </button>
+
+            <button class="example-card" data-prompt="Create a premium luxury restaurant website with cinematic food photography, elegant menus, reservations, a beautiful story section, and a polished mobile experience.">
+              <span class="example-number">03</span>
+              <strong>Luxury restaurant</strong>
+              <span>Premium hospitality design</span>
+              <span class="example-arrow">↗</span>
+            </button>
+
+          </div>
+        </section>
+
+        <!-- GENERATION PROGRESS -->
+        <section class="progress-section hidden" id="progressSection">
+
+          <div class="progress-heading">
+            <div>
+              <span class="eyebrow">BUILD PROCESS</span>
+              <h2 id="progressTitle">Forging your project...</h2>
+            </div>
+
+            <span class="progress-percent" id="progressPercent">0%</span>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+
+          <div class="progress-steps" id="progressSteps">
+            <div class="progress-step active" data-step="planning">
+              <span class="step-indicator"></span>
+              Planning
+            </div>
+            <div class="progress-step" data-step="design">
+              <span class="step-indicator"></span>
+              Design
+            </div>
+            <div class="progress-step" data-step="development">
+              <span class="step-indicator"></span>
+              Development
+            </div>
+            <div class="progress-step" data-step="testing">
+              <span class="step-indicator"></span>
+              Quality testing
+            </div>
+          </div>
+
+          <p class="progress-message" id="progressMessage">
+            Preparing your website requirements...
+          </p>
+
+        </section>
+
+        <!-- PROJECT OUTPUT -->
+        <section class="output-section hidden" id="outputSection">
+
+          <div class="output-header">
+            <div>
+              <span class="eyebrow">YOUR CREATION</span>
+              <h2 id="projectTitle">Generated project</h2>
+              <p id="projectDescription">Your website project is ready.</p>
+            </div>
+
+            <button class="download-project-button" id="downloadZipBtn">
+              ↓ Download project
+            </button>
+          </div>
+
+          <div class="project-layout">
+
+            <!-- FILE EXPLORER -->
+            <aside class="file-panel">
+              <div class="panel-heading">
+                <strong>Project files</strong>
+                <span id="fileCount">0 files</span>
+              </div>
+
+              <div class="file-list" id="fileList">
+                <div class="empty-files">
+                  Your files will appear here.
+                </div>
+              </div>
+            </aside>
+
+            <!-- CODE VIEWER -->
+            <div class="code-panel">
+              <div class="code-toolbar">
+                <span id="activeFileName">Select a file</span>
+
+                <div class="code-actions">
+                  <button id="copyFileBtn">Copy</button>
+                  <button id="downloadFileBtn">Download</button>
+                </div>
+              </div>
+
+              <pre class="code-viewer"><code id="codeContent">Select a project file to view its source code.</code></pre>
+            </div>
+
+          </div>
+
+          <!-- PREVIEW -->
+          <div class="preview-section">
+
+            <div class="preview-heading">
+              <div>
+                <h3>Live preview</h3>
+                <p>Inspect your generated website.</p>
+              </div>
+
+              <div class="preview-controls">
+                <button class="preview-device active" data-device="desktop">Desktop</button>
+                <button class="preview-device" data-device="tablet">Tablet</button>
+                <button class="preview-device" data-device="mobile">Mobile</button>
+                <button id="openPreviewBtn">↗ Open</button>
+              </div>
+            </div>
+
+            <div class="preview-frame-wrapper">
+              <iframe
+                id="websitePreview"
+                title="Generated website preview"
+                sandbox="allow-scripts allow-forms allow-same-origin allow-popups"
+              ></iframe>
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- ERROR MESSAGE -->
+        <div class="error-message hidden" id="errorMessage" role="alert">
+          <strong>Something went wrong</strong>
+          <p id="errorText"></p>
+          <button id="dismissErrorBtn">Dismiss</button>
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="app-footer">
+          <span>FORGE AI © 2026</span>
+          <span>Built for ambitious ideas.</span>
+        </footer>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- APPLICATION SCRIPT -->
+  <script src="js/app.js" defer></script>
+
+</body>
+</html>
